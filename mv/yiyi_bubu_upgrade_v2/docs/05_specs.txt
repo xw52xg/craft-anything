@@ -1,0 +1,10 @@
+一二布布升级版 v2 · 成片规格（ffmpeg 实测）
+==============================================
+  Duration: 00:01:15.00, start: 0.000000, bitrate: 1863 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1920x1080, 1660 kb/s, 30 fps, 30 tbr, 15360 tbn (default)
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 193 kb/s (default)
+
+文件大小: 17466881 字节 (17.47 MB)
+完整解码: exit=0 ''
+帧数: 2250 (75.00 s × 30 fps)
+角色: 切图分层木偶(刚性变换) · 背景/镜头/台词: v1 同一套
