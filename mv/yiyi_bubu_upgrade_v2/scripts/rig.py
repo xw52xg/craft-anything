@@ -340,8 +340,7 @@ def draw_bear(r, world, st, p, shadow=None):
         # one full turn is played as a hop with a squeeze-through, never as a
         # somersault: a 65%-head figure would put its head under the ground.
         sn = abs(math.sin(spin))
-        sx = sx * (1.0 - 0.12 * sn)
-        rot = 0.0
+        rot = 0.0          # never somersault: the head is 65% of the figure
         y = y - 0.16 * h * sn
 
     pose = dict(

@@ -352,7 +352,7 @@ class Kitchen(Shot):
         pb = rig.defaults(BU)
         pb.update(x=1240.0, y=py)
         spin_ang, spin_sx = anim.spin(t, 3.9, 5.6, turns=1.0)
-        pb["root_rot"] = spin_ang
+        pb["spin"] = spin_ang
         pb["squash"] = (pb["squash"][0] * spin_sx, pb["squash"][1])
         pb["y"] -= 14.0 * abs(math.sin(spin_ang))
         hold = window(t, 1.1, 6.5, 0.6)
@@ -392,8 +392,12 @@ class Kitchen(Shot):
             a = anim.hand_world(BU, pb, 0)
             b2 = anim.hand_world(BU, pb, 1)
             mx, my = (a[0] + b2[0]) * 0.5, max(a[1], b2[1]) + 26
-            bg.plate(r, m, mx, my, 150 * hold, (255, 252, 246))
-            r.part(m, ellipse(mx, my - 10, 60 * hold, 16 * hold, n=24), (255, 255, 255))
+            # the cut-out figure is shorter than the old vector rig, so the plate
+            # has to come down towards the feet or it covers 布布's chin
+            mx = pb["x"] + (mx - pb["x"]) * 0.80
+            my = pb["y"] + (my - pb["y"]) * 0.80 + 10
+            bg.plate(r, m, mx, my, 122 * hold, (255, 252, 246))
+            r.part(m, ellipse(mx, my - 10, 48 * hold, 13 * hold, n=24), (255, 255, 255))
 
     def _cream(self, r, cam, p, st, k, side=1):
         m = mul(cam_matrix(cam, 0.85), T(p["x"], p["y"]))
@@ -481,7 +485,7 @@ class Garden(Shot):
             p["mouth"], p["mouth_open"] = style, 0.3 + 0.55 * mv
         spin_ang, spin_sx = anim.spin(t, 9.4, 11.2, turns=1.0)
         if spin_ang:
-            p["root_rot"] = spin_ang
+            p["spin"] = spin_ang
             p["squash"] = (p["squash"][0] * spin_sx, p["squash"][1])
             p["hands"] = [(-190.0, -420.0), (190.0, -420.0)]
             p["eye_style"] = "happy"

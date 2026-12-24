@@ -114,7 +114,7 @@ class Puppet:
         span_w = (self.lm["bbox"][2] - self.lm["bbox"][0]) * k
         span_h = (self.bottom - self.top) * k
         # margin so a roll / lie-down can never clip the sprite
-        m = int((0.55 if abs(rot) > 0.6 else 0.20) * span_h)
+        m = int((0.55 if abs(rot) > 0.6 else 0.15) * span_h)
         bw = int(span_w) + 2 * m
         bh = int(span_h) + 2 * m
         anchor = (bw * 0.5, bh - m)
